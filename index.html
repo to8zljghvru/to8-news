@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CurrentWire News</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand" href="#" aria-label="CurrentWire home">
+        <span class="brand-mark" aria-hidden="true">CW</span>
+        <span>
+          <strong>CurrentWire</strong>
+          <small>Trusted headlines, freshly gathered</small>
+        </span>
+      </a>
+
+      <div class="actions">
+        <label class="search-wrap">
+          <span class="sr-only">Search articles</span>
+          <input id="searchInput" type="search" placeholder="Search news">
+        </label>
+
+        <button id="refreshButton" class="icon-button" type="button" title="Refresh news" aria-label="Refresh news">
+          <span aria-hidden="true">↻</span>
+        </button>
+
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="true">
+          <span class="toggle-dot" aria-hidden="true"></span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </nav>
+
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">Live RSS from established publishers</p>
+        <h1 id="pageTitle">Recent news from sources worth checking.</h1>
+        <p>
+          Browse international, national, business, technology, science, health, sports,
+          culture, and climate stories. Every card links straight to the original article.
+        </p>
+      </div>
+      <aside class="status-panel" aria-live="polite">
+        <span class="status-label">Feed status</span>
+        <strong id="feedStatus">Loading latest stories...</strong>
+        <small id="lastUpdated">Starting up</small>
+      </aside>
+    </section>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="News filters">
+      <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Categories"></div>
+      <div class="filter-controls">
+        <label class="select-control" for="countrySelect">
+          <span>National</span>
+          <select id="countrySelect"></select>
+        </label>
+        <label class="select-control" for="sortSelect">
+          <span>Sort</span>
+          <select id="sortSelect">
+            <option value="newest">Newest first</option>
+            <option value="source">Source A-Z</option>
+            <option value="category">Category A-Z</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div>
+        <div class="section-heading">
+          <h2 id="resultsTitle">Top Stories</h2>
+          <p id="resultCount">Gathering articles...</p>
+        </div>
+        <div id="articleGrid" class="article-grid" aria-live="polite"></div>
+      </div>
+
+      <aside class="source-rail" aria-labelledby="sourcesTitle">
+        <h2 id="sourcesTitle">Sources</h2>
+        <p id="sourceSummary">Feeds are collected from major public RSS endpoints and refreshed in your browser.</p>
+        <ul id="sourceList"></ul>
+      </aside>
+    </section>
+  </main>
+
+  <template id="articleTemplate">
+    <article class="news-card">
+      <div class="card-meta">
+        <span class="category-pill"></span>
+        <span class="source-name"></span>
+      </div>
+      <h3></h3>
+      <p class="description"></p>
+      <div class="card-footer">
+        <time></time>
+        <a target="_blank" rel="noopener noreferrer">Read article</a>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
